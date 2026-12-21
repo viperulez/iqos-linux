@@ -47,7 +47,7 @@ def test_decode_roundtrip_request(expected, cmd, hop, write, payload):
 
 
 def test_decode_real_serial_reply():
-    f = frame.decode(bytes.fromhex("c0890033005a000600c5f01a00050000003a"))
+    f = frame.decode(bytes.fromhex("c0890033005a000600aabbccdd05000000cb"))
     assert (f.cmd, f.hop, f.response, f.error) == (0x001, 0, True, False)
     assert f.payload[:4] == bytes.fromhex("33005a00")
 

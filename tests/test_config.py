@@ -4,7 +4,7 @@ from iqos.config import Config, DeviceEntry
 def test_roundtrip(tmp_path):
     path = tmp_path / "config.toml"
     cfg = Config(path)
-    cfg.save_device("iluma", DeviceEntry(transport="usb", address="", dusn="0x0033005A", model="P1V40M"))
+    cfg.save_device("iluma", DeviceEntry(transport="usb", address="", dusn="0xDEADBEEF", model="P1V40M"))
     cfg.set_last("iluma")
     cfg.write()
 
@@ -12,7 +12,7 @@ def test_roundtrip(tmp_path):
     again.load()
     assert again.last == "iluma"
     entry = again.get_device("iluma")
-    assert entry.transport == "usb" and entry.model == "P1V40M" and entry.dusn == "0x0033005A"
+    assert entry.transport == "usb" and entry.model == "P1V40M" and entry.dusn == "0xDEADBEEF"
 
 
 def test_list_and_remove(tmp_path):

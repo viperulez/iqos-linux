@@ -11,8 +11,8 @@ from iqos.protocol.errors import (
 from iqos.protocol.models import Family, Role
 from iqos.transport.mock import MockTransport, auto_ack
 
-SERIAL_CHARGER = "c0890033005a000600c5f01a00050000003a"  # ILUMA P1V40M
-SERIAL_HOLDER = "0889003200550006004d8213000200000000"
+SERIAL_CHARGER = "c0890033005a000600aabbccdd05000000cb"  # ILUMA P1V40M
+SERIAL_HOLDER = "088900320055000600112233440200000068"
 
 
 def iluma_transport() -> MockTransport:
@@ -142,7 +142,7 @@ async def test_feature_family_gating_on_iluma():
 async def test_holder_command_blocked_on_monoblock():
     import iqos.protocol.frame as f
     # platform 52/product 92 = ILUMA ONE (mono); 14-byte serial payload
-    payload = bytes.fromhex("34005c000600c5f01a00050000")
+    payload = bytes.fromhex("34005c000600aabbccdd050000")
     app = bytes([0x89, 0x00]) + payload.ljust(14, b"\0")
     net = bytes([f.net_header(0, True)]) + app + bytes([f.crc8(app)])
     t = MockTransport().on("c0010015", net.hex())

@@ -5,8 +5,8 @@ import pytest
 from iqos.cli.main import main
 from iqos.transport.mock import MockTransport, auto_ack
 
-SERIAL_CHARGER = "c0890033005a000600c5f01a00050000003a"
-SERIAL_HOLDER = "0889003200550006004d8213000200000000"
+SERIAL_CHARGER = "c0890033005a000600aabbccdd05000000cb"
+SERIAL_HOLDER = "088900320055000600112233440200000068"
 
 
 def iluma():

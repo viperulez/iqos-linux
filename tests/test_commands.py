@@ -51,7 +51,7 @@ def test_vibration_set_matches_crate_register_layout():
 
 
 def test_parse_real_payloads():
-    assert c.REGISTRY["codentify.charger"].parse(bytes.fromhex("544c3850513039514e544c31564b")) == "TL8PQ09QNTL1VK"
+    assert c.REGISTRY["codentify.charger"].parse(bytes.fromhex("585853414d504c45434f44455858")) == "XXSAMPLECODEXX"
     assert c.REGISTRY["holder.voltage"].parse(bytes.fromhex("880e0000")) == c.Voltage(mv=3720)
     assert c.REGISTRY["lock.get"].parse(bytes.fromhex("00000000")) == c.LockState(locked=False, raw="00000000")
     assert c.REGISTRY["lock.get"].parse(bytes.fromhex("02ff0000")).locked

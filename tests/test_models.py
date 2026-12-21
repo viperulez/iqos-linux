@@ -2,14 +2,14 @@ import pytest
 
 from iqos.protocol.models import Family, Role, Serial, identify, parse_serial
 
-REAL_CHARGER = bytes.fromhex("33005a000600c5f01a00050000")  # ILUMA P1V40M, USB 2026-10-18
-REAL_HOLDER = bytes.fromhex("320055000600" "4d821300" "02000000")
+REAL_CHARGER = bytes.fromhex("33005a000600aabbccdd050000")  # ILUMA P1V40M, serial anonymized
+REAL_HOLDER = bytes.fromhex("320055000600" "11223344" "02000000")
 
 
 def test_parse_real_charger_serial():
     s = parse_serial(REAL_CHARGER)
-    assert s == Serial(platform=0x33, product=0x5A, f3=0x0006, f4=0x001AF0C5)
-    assert s.dusn == "0x0033005A0006001AF0C5"
+    assert s == Serial(platform=0x33, product=0x5A, f3=0x0006, f4=0xDDCCBBAA)
+    assert s.dusn == "0x0033005A0006DDCCBBAA"
 
 
 def test_identify_real_iluma():
