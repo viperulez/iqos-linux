@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iqos"
+version = "0.1.0"
+description = "Native Linux library and CLI for IQOS devices (USB HID and BLE)"
+requires-python = ">=3.12"
+license = { text = "GPL-3.0-or-later" }
+dependencies = ["bleak>=0.22", "prompt_toolkit>=3.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+gui = ["PySide6>=6.6", "qasync>=0.27"]
+
+[project.scripts]
+iqos = "iqos.cli.main:main"
+iqos-gui = "iqos.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["hardware: needs a real IQOS device (set IQOS_HW=usb)"]
